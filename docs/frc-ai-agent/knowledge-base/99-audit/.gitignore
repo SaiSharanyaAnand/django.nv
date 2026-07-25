@@ -1,0 +1,11 @@
+# Log CONTENTS are not committed: they contain students' questions, and committing
+# them makes the repo a surveillance record (section 10.10 privacy note).
+# The FOLDERS are tracked so the structure survives a fresh clone.
+query-log/*.jsonl
+gate-log/*.jsonl
+block-log/*.jsonl
+
+# Reviews and metrics ARE committed - they are the team's paper trail.
+!review-log/**
+!metrics.md
+!*-score-history.md
