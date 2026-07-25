@@ -1,0 +1,86 @@
+# EXAMPLE CARD - replace with your own evaluation.
+# This describes the official FRC control system / library documentation.
+id: official-wpilib-docs
+name: "Official WPILib Documentation"
+url: "https://docs.wpilib.org/"
+author: "WPILib / FIRST Robotics Competition"
+team_number: null
+source_type: official
+tier: 1
+
+season: 2026
+languages: [java, python, cpp]
+domains: [java, python, autonomous, vision, electrical, documentation]
+subsystems: [general]
+difficulty: beginner
+hardware_specific: false
+hardware_notes: >
+  Vendor-neutral. Hardware-specific configuration is deferred to vendor documentation,
+  which is correct and is one reason this source scores well on hardware assumptions.
+
+license: BSD-3-Clause
+license_url: "https://github.com/wpilibsuite/allwpilib/blob/main/LICENSE.md"
+license_verified_by: "A. Student"
+license_verified_on: 2025-11-08
+attribution_required: true
+copyleft: false
+
+last_updated: 2025-11-01
+first_evaluated: 2025-11-08
+last_evaluated: 2025-11-08
+evaluated_by: ["A. Student", "B. Student"]
+mentor_reviewed_by: "M. Mentor"
+mentor_reviewed_on: 2025-11-09
+
+quality:
+  documentation: 5
+  code_quality: 5
+  safety: 4
+  maintainability: 5
+  educational_value: 5
+  competition_readiness: 5
+  cad_value: null
+  electrical_value: 5
+
+quality_justifications:
+  documentation: "Full documentation site, versioned per season, diagrams, concept articles plus API reference."
+  code_quality: "Example projects are buildable, idiomatic, CI-tested, and written to be understood."
+  safety: "Documents current limits, soft limits, motor safety and watchdog behaviour; does not include per-mechanism failure-mode analysis, which is a team responsibility."
+  maintainability: "Maintained continuously by the library authors with per-season releases and migration notes."
+  educational_value: "Written for learners: one concept per example, prerequisites stated, theory explained alongside the API."
+  competition_readiness: "This IS the competition control system documentation."
+  electrical_value: "Authoritative wiring requirements with diagrams for the official control system."
+
+safety_scores:
+  s1_current_limits: 4
+  s2_soft_limits: 4
+  s3_motor_protection: 4
+  s4_autonomous_validation: 3
+  s5_simulation_support: 5
+  s6_safe_state_handling: 4
+  s7_electrical_documentation: 5
+  s8_hardware_assumptions: 5
+  s9_testing_procedures: 4
+  s10_compliance: 5
+
+safety_justifications:
+  s1_current_limits: "Documents the concept and points to vendor APIs; does not prescribe values, which is correct."
+  s2_soft_limits: "Documented with examples; per-mechanism derivation is left to the team."
+  s3_motor_protection: "Covers brake/coast, ramping, voltage compensation, motor safety and watchdogs."
+  s4_autonomous_validation: "Explains simulation and trajectory testing; no prescribed validation checklist."
+  s5_simulation_support: "Extensive: physics sim, simulated sensors, field visualisation, unit testing."
+  s6_safe_state_handling: "Documents enable/disable behaviour, watchdog, and motor safety timeouts."
+  s7_electrical_documentation: "Authoritative control system wiring requirements with diagrams."
+  s8_hardware_assumptions: "Deliberately vendor-neutral; hardware config is explicitly deferred to vendors."
+  s9_testing_procedures: "Documents simulation and unit testing thoroughly; bench bring-up is a team procedure."
+  s10_compliance: "Clear license, no secrets, authoritative rather than contradictory."
+
+usage: reference
+mentor_gates: []
+warnings:
+  - "Season-versioned: always read the docs matching YOUR season's library version."
+indexed: true
+kb_notes_path: "knowledge-base/12-external-knowledge/official/wpilib-docs-notes.md"
+notes: >
+  Tier 1 anchor for Java, Python, autonomous concepts and control system wiring
+  requirements. Start every programming question here before looking at any team repo.

@@ -1,0 +1,92 @@
+# EXAMPLE CARD - the worked example from sections 5.11, 6.13 and 9.4.
+# FICTIONAL team and URL. Replace with real evaluations.
+id: team0000-robot2024
+name: "Team 0000 - 2024 Competition Robot (Java, swerve)"
+url: "https://github.com/example-org/Robot2024"
+author: "FRC Team 0000 (fictional, for illustration)"
+team_number: 0
+source_type: team-other
+tier: 4
+
+season: 2024
+languages: [java]
+domains: [java, autonomous, mechanical]
+subsystems: [swerve, drivetrain, shooter, climber]
+difficulty: intermediate
+hardware_specific: true
+hardware_notes: >
+  Swerve modules with kDriveRatio 6.75 (ours is 5.36). NEO drive motors with SPARK MAX;
+  we run TalonFX. CAN IDs 1-8 for the drive base, which collides with our PDH at 1 and
+  Pigeon at 2. Gyro mounted with 0 degrees facing the intake; ours faces the shooter, so
+  field-relative drive would be 180 degrees off.
+
+license: MIT
+license_url: "https://github.com/example-org/Robot2024/blob/main/LICENSE"
+license_verified_by: "A. Student"
+license_verified_on: 2025-11-08
+attribution_required: true
+copyleft: false
+
+last_updated: 2024-04-12
+first_evaluated: 2025-11-08
+last_evaluated: 2025-11-08
+evaluated_by: ["A. Student", "B. Student"]
+mentor_reviewed_by: "M. Mentor"
+mentor_reviewed_on: 2025-11-09
+
+quality:
+  documentation: 3
+  code_quality: 3
+  safety: 3
+  maintainability: 2
+  educational_value: 4
+  competition_readiness: 3
+  cad_value: null
+  electrical_value: 2
+
+quality_justifications:
+  documentation: "README has overview, subsystems, build steps and states 2024. No CAN table, no units convention. 5 of 12 checklist ticks."
+  code_quality: "Command-based used consistently, largest file 380 lines. 0.85 hardcoded in the shooter binding, 3 TODOs, no tests or CI."
+  safety: "Current limits on 8 of 12 motors, soft limits on climber and elevator, no reasoning documented, no sensor validity checks."
+  maintainability: "Commits from 2024-01-06 to 2024-04-12 only, two contributors, vendordeps pinned to 2024."
+  educational_value: "SwerveModule.java explains angle optimization and cosine scaling clearly. Best-in-class for that one concept."
+  competition_readiness: "Two districts per the README, 3 autos in a chooser, dashboard telemetry. No tagged builds, no logging, no checklists."
+  electrical_value: "Controller types inferable from code only. No hardware map, no CAN table, no breaker or gauge information."
+
+safety_scores:
+  s1_current_limits: 3
+  s2_soft_limits: 3
+  s3_motor_protection: 3
+  s4_autonomous_validation: 3
+  s5_simulation_support: 2
+  s6_safe_state_handling: 3
+  s7_electrical_documentation: 2
+  s8_hardware_assumptions: 2
+  s9_testing_procedures: 2
+  s10_compliance: 3
+
+safety_justifications:
+  s1_current_limits: "setSmartCurrentLimit(40) on drive and shooter; climber and intake have none; no reasoning recorded."
+  s2_soft_limits: "Climber and elevator bounded. No arm/elevator interlock. Derivations not documented."
+  s3_motor_protection: "Brake/coast deliberate, followers correct. No fault reading, no thermal awareness."
+  s4_autonomous_validation: "Timeouts present, chooser includes do-nothing. No recorded test evidence."
+  s5_simulation_support: "Sim launches, nothing modelled, no instructions."
+  s6_safe_state_handling: "end() implemented and stops mechanisms. No sensor validity checks. Startup zeroing undocumented."
+  s7_electrical_documentation: "No hardware map or CAN table."
+  s8_hardware_assumptions: "Constants named but no units, inversions unexplained, no hardware documentation."
+  s9_testing_procedures: "None documented."
+  s10_compliance: "MIT present, no secrets found, no unattributed code observed."
+
+usage: concepts-only
+mentor_gates: []
+warnings:
+  - "Season 2024 - two seasons stale. Vendor APIs have changed."
+  - "HARDWARE MISMATCH: their drive ratio 6.75 vs our 5.36; different motors and controllers."
+  - "CAN ID COLLISION: their IDs 1-8 collide with our PDH (1) and Pigeon (2). Never copy IDs."
+  - "CONCEPTS-ONLY (quality 2.87, safety 2.63): explain ideas, never quote constants or code."
+  - "Attribution required (MIT) if any code is adapted."
+indexed: true
+kb_notes_path: "knowledge-base/12-external-knowledge/community/team0000-swerve-notes.md"
+notes: >
+  Adopted solely as a teaching reference for swerve angle optimization. Our notes file
+  paraphrases the concept in our own words and cites this source; no code was copied.

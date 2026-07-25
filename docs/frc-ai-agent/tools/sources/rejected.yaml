@@ -1,0 +1,45 @@
+# Rejections are knowledge too. Recording WHY you rejected something - and telling the
+# future not to re-litigate it - saves your team real hours over a few seasons.
+# See sections 6.13 and 9.5.
+#
+# EXAMPLE ENTRIES. Fictional URLs. Replace with your own.
+
+rejections:
+  - name: "team1111/Climber2024"
+    url: "https://github.com/example/climber2024"
+    date_rejected: 2025-11-08
+    reviewer: "A. Student, verified by M. Mentor"
+    rule: "S1 veto (section 6.3)"
+    reason: >
+      Current limit commented out on the climber with the note "kept tripping, disabled
+      for now". Quality composite was 4.4 - it did not matter.
+    quality_composite: 4.4
+    do_not_reevaluate: true
+    notes: >
+      Do not index even as concepts-only: the climber approach itself depends on the
+      removed protection. If a future student wants this pattern, the correct move is to
+      design it properly with a mentor, not to copy this.
+
+  - name: "some-scouting-app"
+    url: "https://github.com/example/scouting"
+    date_rejected: 2025-11-08
+    reviewer: "C. Student"
+    rule: "Instant rejection #7 (section 6.14) - committed secret"
+    reason: "An event data API key is committed in config.js line 4."
+    do_not_reevaluate: false
+    notes: >
+      The app design is reasonable. If they remove the key and rotate it, re-evaluate.
+      We did NOT copy the file. Consider opening a polite issue letting them know.
+
+  - name: "frc-swerve-tutorial-2021"
+    url: "https://github.com/example/swerve-tutorial"
+    date_rejected: 2025-11-08
+    reviewer: "B. Student"
+    rule: "No LICENSE file (section 6.14 #1)"
+    reason: >
+      No LICENSE file anywhere in the repo. Readable does not mean reusable - without a
+      license the default position is that we have no permission to use it.
+    do_not_reevaluate: false
+    notes: >
+      Content looked decent. We could email the author and ask them to add a license;
+      many teams will. Until then, do not use.

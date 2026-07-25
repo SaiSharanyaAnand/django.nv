@@ -1,0 +1,132 @@
+# ============================================================================
+# SOURCE METADATA CARD
+# ============================================================================
+# Copy to tools/sources/<id>.yaml and fill in every required field.
+# Validate with:  python3 frc-agent.py validate
+# Score with:     python3 frc-agent.py score
+#
+# Field reference: ../sections/09-metadata.md
+# Scoring rubrics: ../sections/05-quality-scoring.md  (quality)
+#                  ../sections/06-safety-scoring.md   (safety)
+#
+# REMINDERS
+#  - A score of 3 means "typical FRC repository." Most sources are 2 or 3.
+#  - Two evaluators, independently, then compare. One person alone inflates.
+#  - Every score needs a one-sentence justification. A bare number is unreviewable.
+#  - license: NONE or UNKNOWN means the source CANNOT be used. No exceptions.
+# ============================================================================
+
+# ---- IDENTITY --------------------------------------------------------------
+id:                        # REQUIRED. kebab-case, unique, PERMANENT (KB files cite it)
+name:                      # REQUIRED. Human-readable, e.g. "Team 0000 - 2024 Robot (Java)"
+url:                       # REQUIRED. Canonical location
+author:                    # REQUIRED. Team/org/person. "unknown" is a reason to reject, not a value
+team_number:               # integer, or null for official/vendor/community projects
+source_type:               # REQUIRED: official | vendor | team-own | team-other |
+                           #           community-project | forum | book | video
+tier:                      # REQUIRED 1-6. See section 3.5 trust ladder
+                           #   1 official  2 vendor  3 our own verified  4 good public
+                           #   5 random repo/forum  6 rejected
+
+# ---- APPLICABILITY: does this apply to US? ---------------------------------
+season:                    # REQUIRED. year (2026), list [2025, 2026], or "evergreen"
+languages: []              # REQUIRED: java | python | cpp | none
+domains: []                # REQUIRED: mechanical | electrical | java | python | autonomous |
+                           #           vision | cad | scouting | competition | documentation | process
+subsystems: []             # drivetrain | swerve | intake | shooter | climber | elevator |
+                           #   arm | bumpers | vision | general
+difficulty:                # REQUIRED: beginner | intermediate | advanced
+                           #   (what a reader must ALREADY know)
+hardware_specific:         # REQUIRED true/false. true => mismatch warning on every citation
+hardware_notes: >
+  What hardware does this assume? Be specific: gear ratios, motor and controller models,
+  CAN ID ranges, encoder and gyro mounting conventions, firmware versions.
+  This field is the antidote to invisible assumptions (section 3.2 risk 5).
+  Name the differences from YOUR robot where you know them.
+
+# ---- LEGAL ----------------------------------------------------------------
+license:                   # REQUIRED. SPDX id (MIT, BSD-3-Clause, Apache-2.0, GPL-3.0-only, ...)
+                           #   or NONE / UNKNOWN -> CANNOT BE USED
+license_url:               # Direct link to the LICENSE file
+license_verified_by:       # REQUIRED. Name of the human who OPENED the LICENSE file
+license_verified_on:       # REQUIRED. YYYY-MM-DD
+attribution_required:      # true/false. If true, add to your THIRD_PARTY.md
+copyleft:                  # true/false. If true -> MENTOR DECISION before any use
+
+# ---- FRESHNESS -----------------------------------------------------------
+last_updated:              # REQUIRED. Last commit/revision OF THE SOURCE (abandonment signal)
+first_evaluated:           # REQUIRED. YYYY-MM-DD
+last_evaluated:            # REQUIRED. YYYY-MM-DD. Re-evaluate at least yearly
+evaluated_by: []           # REQUIRED. TWO names expected
+mentor_reviewed_by:        # Required if copyleft, or electrical domain, or any score >= 4
+mentor_reviewed_on:        # YYYY-MM-DD
+
+# ---- QUALITY SCORES (1-5, section 5) --------------------------------------
+# Weights: documentation 20, code_quality 20, safety 15, maintainability 15,
+#          educational_value 15, competition_readiness 15,
+#          cad_value 15 (if applicable), electrical_value 15 (if applicable)
+# Use null for not-applicable dimensions; they are excluded from the average.
+quality:
+  documentation:           # 1-5
+  code_quality:            # 1-5
+  safety:                  # 1-5   (1 = AUTOMATIC REJECT)
+  maintainability:         # 1-5
+  educational_value:       # 1-5
+  competition_readiness:   # 1-5
+  cad_value:               # 1-5 or null
+  electrical_value:        # 1-5 or null
+
+quality_justifications:
+  documentation:           # one sentence, concrete
+  code_quality:
+  safety:
+  maintainability:
+  educational_value:
+  competition_readiness:
+  cad_value:
+  electrical_value:
+
+# ---- SAFETY SCORES (1-5, section 6) --------------------------------------
+# Weights: s1 12, s2 12, s3 10, s4 12, s5 8, s6 12, s7 10, s8 10, s9 9, s10 5
+# VETO items (a score of 1 = REJECT): s1, s2, s4, s6, s7, s10
+# PASS requires: weighted >= 3.00 AND no veto at 1 AND nothing on the
+#                Instant Rejection List (section 6.14)
+safety_scores:
+  s1_current_limits:            # VETO
+  s2_soft_limits:               # VETO
+  s3_motor_protection:
+  s4_autonomous_validation:     # VETO (if it contains autonomous)
+  s5_simulation_support:
+  s6_safe_state_handling:       # VETO
+  s7_electrical_documentation:  # VETO (if it contains electrical guidance)
+  s8_hardware_assumptions:
+  s9_testing_procedures:
+  s10_compliance:               # VETO
+
+safety_justifications:
+  s1_current_limits:
+  s2_soft_limits:
+  s3_motor_protection:
+  s4_autonomous_validation:
+  s5_simulation_support:
+  s6_safe_state_handling:
+  s7_electrical_documentation:
+  s8_hardware_assumptions:
+  s9_testing_procedures:
+  s10_compliance:
+
+# ---- VERDICT ------------------------------------------------------------
+usage:                     # REQUIRED: reference (>=4.5) | trusted (3.5-4.4) |
+                           #   concepts-only (2.5-3.4) | quarantine (1.5-2.4) | rejected (<1.5)
+mentor_gates: []           # electrical | competition | modification | autonomous
+warnings: []               # REQUIRED for anything below "trusted".
+                           # Shown with EVERY citation. Examples:
+                           #  - "Season 2024 - two seasons stale, vendor APIs changed"
+                           #  - "HARDWARE MISMATCH: their ratio 6.75 vs our 5.36"
+                           #  - "CAN ID COLLISION: their 1-8 collide with our PDH and Pigeon"
+                           #  - "CONCEPTS-ONLY: explain ideas, never quote constants or code"
+indexed:                   # true/false - is it in the knowledge base yet?
+kb_notes_path:             # your OWN notes file in knowledge-base/12-external-knowledge/
+notes: >
+  Anything else a future student should know. Especially: why you adopted it, what you
+  deliberately did NOT take from it, and whether any code was adapted (and attributed).

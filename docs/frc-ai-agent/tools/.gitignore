@@ -1,0 +1,8 @@
+# Build artifact - rebuild with: python3 frc-agent.py index
+index.json
+
+# Local secrets. NEVER commit an API key (section 13.3).
+.env
+.env.local
+*.key
+secrets.*
